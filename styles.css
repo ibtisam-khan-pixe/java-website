@@ -1,0 +1,152 @@
+/* styles.css — basic layout and header/navigation */
+:root{
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --accent: #0366d6;
+  --text: #0f1720;
+  --muted: #6b7280;
+  --max-width: 1100px;
+  --gap: 1rem;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+.container{
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:0 1rem;
+}
+/* Header */
+header{
+  background:var(--surface);
+  border-bottom:1px solid rgba(15,23,32,0.06);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--gap);
+  padding:0.75rem 0;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  font-weight:700;
+  color:var(--accent);
+  text-decoration:none;
+  font-size:1.05rem;
+}
+.logo .mark{
+  width:36px;
+  height:36px;
+  background:linear-gradient(135deg,var(--accent),#0a74ff);
+  border-radius:6px;
+  display:inline-block;
+}
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:1rem;
+  margin:0;
+  padding:0;
+}
+nav a{
+  color:var(--text);
+  text-decoration:none;
+  padding:0.35rem 0.6rem;
+  border-radius:6px;
+  font-weight:500;
+}
+nav a:hover{
+  background:rgba(3,102,214,0.08);
+  color:var(--accent);
+}
+.nav-toggle{
+  display:none;
+  background:none;
+  border:0;
+  font-size:1.25rem;
+  padding:0.25rem;
+}
+/* Main */
+main{padding:2rem 0}
+#hero{
+  background:linear-gradient(90deg,#eef7ff,#ffffff);
+  padding:2.5rem 0;
+  margin-bottom:1rem;
+}
+#hero h2{margin:0 0 0.5rem 0;font-size:2rem}
+#content{background:var(--surface);padding:1rem;border-radius:8px}
+
+/* Projects, images and form improvements */
+.project figure img{max-width:100%;height:auto;display:block;border-radius:6px}
+.project{margin-bottom:1rem}
+form input, form textarea{width:100%;padding:0.5rem;border:1px solid rgba(15,23,32,0.06);border-radius:6px;margin-top:0.35rem}
+form button{padding:0.6rem 1rem;border-radius:6px;background:var(--accent);color:white;border:0;font-weight:600}
+form button:hover{opacity:0.95}
+
+/* Footer */
+footer{
+  padding:1rem 0;
+  color:var(--muted);
+  font-size:0.9rem;
+  text-align:center;
+  border-top:1px solid rgba(15,23,32,0.04);
+  background:var(--surface);
+}
+/* Utilities */
+.flex{display:flex}
+.center{display:flex;align-items:center;justify-content:center}
+.stack{display:flex;flex-direction:column;gap:var(--gap)}
+.small{font-size:0.9rem;color:var(--muted)}
+/* Responsive */
+@media (max-width:1024px){
+  .header-inner{padding:0.5rem 0;flex-wrap:wrap;align-items:center}
+  /* Keep full nav visible on tablets; stack items when needed */
+  .nav-toggle{display:none}
+  nav{width:100%}
+  nav ul{display:flex;flex-direction:row;flex-wrap:wrap;gap:0.5rem;margin:0.5rem 0}
+  nav a{padding:0.5rem 0.6rem}
+}
+
+/* Small phones */
+@media (max-width:480px){
+  .header-inner{gap:0.5rem}
+  .logo .mark{width:28px;height:28px}
+  nav ul{gap:0.4rem}
+  nav a{padding:0.45rem 0.5rem;font-size:0.95rem}
+  main{padding:1.25rem 0}
+  #hero h1{font-size:1.5rem}
+  #hero p{font-size:0.95rem}
+  .project figure img{width:100%;height:auto;display:block;border-radius:6px}
+  .project{margin-bottom:1rem}
+  form input, form textarea, form button{width:100%}
+}
+
+/* Lightbox and UI feedback */
+.lightbox{display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:rgba(0,0,0,0.72);z-index:9999;padding:1rem}
+.lightbox .lightbox-inner{max-width:95%;max-height:95%;background:var(--surface);padding:0.5rem;border-radius:8px;overflow:auto}
+.lightbox img{max-width:100%;height:auto;border-radius:6px;display:block}
+.lightbox[aria-hidden="false"]{display:flex}
+.field-error{color:#b91c1c;margin-top:0.35rem;font-size:0.9rem}
+.project-filter{margin:0.75rem 0}
+.project-filter select{padding:0.45rem;border-radius:6px;border:1px solid rgba(15,23,32,0.06)}
+
+/* Demo controls */
+.demo-controls{display:flex;gap:0.75rem;align-items:center;margin:0.5rem 0}
+.demo-button{background:transparent;border:1px solid rgba(15,23,32,0.06);padding:0.4rem 0.6rem;border-radius:6px;cursor:pointer;font-weight:600}
+.demo-button:hover{background:rgba(3,102,214,0.06)}
+.demo-button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* Small enhancement for focus states */
+a:focus, button:focus, input:focus, textarea:focus{outline:3px solid rgba(3,102,214,0.16);outline-offset:2px}
+

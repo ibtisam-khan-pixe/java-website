@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Developer portfolio showcasing projects, skills, and contact information.">
+  <meta name="author" content="Your Name">
+  <title>Your Name — Developer Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <!-- Note: `main.js` will rebuild the header at runtime from `data.json`. Static header markup provides a fallback for no-JS or before fetch resolves. -->
+    <div class="header-inner container">
+      <a class="logo" href="/" aria-label="Home">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="site-title">Your Name</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav role="navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="#about-me">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section id="hero" class="stack">
+      <h1>Hi, I'm Your Name</h1>
+      <p class="small">Front-end developer focused on accessible, performant web interfaces.</p>
+    </section>
+
+    <section id="about-me" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Me</h2>
+      <p>I build simple, thoughtful user interfaces and enjoy crafting performant, accessible experiences. I focus on vanilla JS, semantic HTML, and CSS variables for maintainable UI.</p>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+
+      <div class="project-controls demo-controls" aria-hidden="false">
+        <button class="demo-button" id="demo-toggle-nav" type="button">Toggle Nav</button>
+        <div class="project-filters" role="group" aria-label="Project filters">
+          <button class="demo-button active" data-filter="">All</button>
+          <button class="demo-button" data-filter="frontend">Frontend</button>
+          <button class="demo-button" data-filter="backend">Backend</button>
+        </div>
+      </div>
+
+      <article class="project" data-category="frontend,ui">
+        <figure>
+          <img src="/assets/project1.png" alt="Screenshot of Project One interface" width="600" height="340">
+          <figcaption>Project One — A concise description of what it does.</figcaption>
+        </figure>
+        <p class="small">Tech: HTML • CSS • JavaScript</p>
+      </article>
+
+      <article class="project" data-category="backend,api">
+        <figure>
+          <img src="/assets/project2.png" alt="Screenshot of Project Two showing responsive layout" width="600" height="340">
+          <figcaption>Project Two — Tools and a short summary.</figcaption>
+        </figure>
+        <p class="small">Tech: Node • Express • API</p>
+      </article>
+
+    </section>
+
+    <section id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills</h2>
+      <ul>
+        <li>HTML5 &amp; Semantic Markup</li>
+        <li>CSS &amp; Responsive Design</li>
+        <li>Vanilla JavaScript</li>
+        <li>Accessibility (a11y) best practices</li>
+        <li>Performance &amp; Progressive Enhancement</li>
+      </ul>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <form action="/form-endpoint" method="post" aria-label="Contact form">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required>
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" required></textarea>
+        </div>
+        <div>
+          <button type="submit">Send Message</button>
+        </div>
+      </form>
+      <p class="small">Prefer email? <a href="mailto:you@example.com">you@example.com</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container small center">
+      <p>&copy; 2025 Your Name — <a href="/privacy">Privacy</a></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="container small">JavaScript is disabled. The header may be static and some features might be limited.</div>
+  </noscript>
+
+  <script src="main.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
